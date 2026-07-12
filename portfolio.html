@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigacini C — AI/ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0A;
+    --surface:#141414;
+    --surface-2:#1B1B1B;
+    --ivory:#F7F7F7;
+    --ivory-dim:#9A9A9A;
+    --rose:#FFFFFF;
+    --gold:#D6D6D6;
+    --sage:#B8B8B8;
+    --line: rgba(247,247,247,0.16);
+    --maxw: 960px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Sora', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  ::selection{background:var(--rose); color:var(--ink);}
+
+  /* ---- texture ---- */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(31,23,33,0.86); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;}
+  .nav-mark{font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; letter-spacing:0.02em;}
+  .nav-mark span{color:var(--rose);}
+  .nav-links{display:flex; gap:28px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ivory-dim);}
+  .nav-links a{transition:color .25s ease;}
+  .nav-links a:hover{color:var(--rose);}
+  @media (max-width:600px){ .nav-links{gap:16px;} .nav-links a:nth-child(4){display:none;} }
+
+  /* ---- hero ---- */
+  header.hero{
+    padding:110px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--gold); display:inline-block;}
+  h1.title{
+    font-family:'Fraunces', serif; font-weight:500; font-style:italic;
+    font-size:clamp(2.6rem, 7vw, 5rem); line-height:1.02; letter-spacing:-0.01em;
+    color:var(--ivory); max-width:11ch;
+  }
+  h1.title em{ font-style:normal; color:var(--rose); font-weight:600; }
+  .tagline{
+    margin-top:26px; max-width:52ch; font-size:1.08rem; color:var(--ivory-dim); font-weight:300;
+  }
+  .hero-meta{
+    margin-top:44px; display:flex; flex-wrap:wrap; gap:28px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ivory-dim);
+  }
+  .hero-meta a:hover{color:var(--rose);}
+  .hero-cta{ margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase;
+    padding:13px 24px; border-radius:2px; border:1px solid var(--line); transition:all .25s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn.primary{ background:var(--rose); color:var(--ink); border-color:var(--rose); font-weight:500;}
+  .btn.primary:hover{ background:var(--gold); border-color:var(--gold); }
+  .btn.ghost:hover{ border-color:var(--rose); color:var(--rose); }
+
+  /* corner slate mark, cinematic nod */
+  .slate{
+    position:absolute; top:70px; right:28px; width:120px; opacity:0.55; display:none;
+  }
+  @media(min-width:820px){ .slate{display:block;} }
+  .slate svg{width:100%; height:auto;}
+
+  /* ---- section shell ---- */
+  section{ padding:78px 0; border-top:1px solid var(--line); position:relative; z-index:2;}
+  .section-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:44px; }
+  .section-num{ font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:0.78rem; }
+  h2.section-title{ font-family:'Fraunces', serif; font-weight:500; font-size:1.9rem; letter-spacing:-0.01em;}
+
+  /* ---- about ---- */
+  .about-text{ max-width:66ch; font-size:1.05rem; color:var(--ivory); font-weight:300; }
+  .about-text strong{ color:var(--rose); font-weight:500; }
+
+  /* ---- experience ---- */
+  .xp{ display:grid; grid-template-columns:150px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid var(--line);}
+  .xp:last-child{ border-bottom:none; }
+  .xp-year{ font-family:'IBM Plex Mono', monospace; color:var(--ivory-dim); font-size:0.82rem; }
+  .xp-role{ font-family:'Fraunces', serif; font-size:1.2rem; font-weight:500; margin-bottom:4px;}
+  .xp-org{ color:var(--rose); font-size:0.92rem; margin-bottom:10px; }
+  .xp ul{ padding-left:18px; color:var(--ivory-dim); font-size:0.94rem; font-weight:300;}
+  .xp li{ margin-bottom:5px; }
+  @media(max-width:560px){ .xp{grid-template-columns:1fr;} }
+
+  /* ---- projects: screenplay slugline styling ---- */
+  .project{
+    background:var(--surface); border:1px solid var(--line); border-radius:3px;
+    padding:34px 32px; margin-bottom:24px; position:relative; overflow:hidden;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .project:hover{ border-color:var(--rose); transform:translateY(-2px); }
+  .slugline{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em;
+    color:var(--gold); text-transform:uppercase; margin-bottom:14px;
+  }
+  .project h3{ font-family:'Fraunces', serif; font-size:1.5rem; font-weight:500; margin-bottom:12px; max-width:30ch;}
+  .project p.desc{ color:var(--ivory-dim); font-weight:300; font-size:0.98rem; max-width:62ch; margin-bottom:18px;}
+  .project ul.beats{ list-style:none; margin-bottom:20px; }
+  .project ul.beats li{
+    position:relative; padding-left:20px; margin-bottom:9px; font-size:0.95rem; color:var(--ivory); font-weight:300;
+  }
+  .project ul.beats li::before{ content:'—'; position:absolute; left:0; color:var(--rose); }
+  .stack{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; padding:5px 11px; border:1px solid var(--line);
+    border-radius:20px; color:var(--ivory-dim); letter-spacing:0.02em;
+  }
+
+  /* ---- skills ---- */
+  .skill-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:30px; }
+  .skill-group h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--sage); margin-bottom:14px;
+  }
+  .skill-group .chip{ margin:0 6px 8px 0; display:inline-block; }
+
+  /* ---- certifications ---- */
+  .cert-list{ list-style:none; }
+  .cert-list li{
+    display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); font-weight:300; font-size:0.96rem;
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-list .dot{ color:var(--gold); font-family:'Fraunces', serif; font-style:italic; }
+
+  /* ---- languages ---- */
+  .lang-row{ display:flex; flex-wrap:wrap; gap:14px; }
+  .lang-pill{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; padding:8px 16px; border:1px solid var(--line);
+    border-radius:20px; color:var(--ivory-dim);
+  }
+  .lang-pill b{ color:var(--ivory); font-weight:500; }
+
+  /* ---- footer / contact ---- */
+  footer{ padding:90px 0 60px; text-align:left; }
+  footer h2.section-title{ max-width:16ch; }
+  .contact-grid{ display:flex; flex-wrap:wrap; gap:40px; margin-top:40px; }
+  .contact-item{ font-family:'IBM Plex Mono', monospace; font-size:0.85rem; }
+  .contact-item .label{ display:block; color:var(--ivory-dim); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;}
+  .contact-item a:hover{ color:var(--rose); }
+  .end-mark{ margin-top:70px; color:var(--ivory-dim); font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em;}
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.show{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  a:focus-visible, .btn:focus-visible{ outline:2px solid var(--rose); outline-offset:3px; }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">VIGACINI <span>C</span></div>
+    <div class="nav-links">
+      <a href="#work">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">B.Tech Information Technology · KCT, Coimbatore</div>
+    <h1 class="title">Building things <em>worth explaining.</em></h1>
+    <p class="tagline">I'm Vigacini — an AI/ML student who likes systems that behave predictably and stories that don't. I build full‑stack AI applications, then write about what broke along the way.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#work">See the work</a>
+      <a class="btn ghost" href="mailto:vigacinic2006@gmail.com">Get in touch</a>
+    </div>
+    <div class="hero-meta">
+      <a href="mailto:vigacinic2006@gmail.com">vigacinic2006@gmail.com</a>
+      <a href="tel:9113008586">9113008586</a>
+      <a href="https://linkedin.com/in/vigacinichandrasekaran" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/vigacinichandrasekaran" target="_blank" rel="noopener">GitHub</a>
+      <span>Coimbatore, TN</span>
+    </div>
+  </div>
+  <div class="slate">
+    <svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="18" width="116" height="70" rx="2" stroke="#C9A667" stroke-width="1.2"/>
+      <rect x="2" y="2" width="116" height="18" rx="2" stroke="#C9A667" stroke-width="1.2"/>
+      <line x1="14" y1="2" x2="26" y2="20" stroke="#C9A667" stroke-width="1.2"/>
+      <line x1="38" y1="2" x2="50" y2="20" stroke="#C9A667" stroke-width="1.2"/>
+      <line x1="62" y1="2" x2="74" y2="20" stroke="#C9A667" stroke-width="1.2"/>
+      <line x1="86" y1="2" x2="98" y2="20" stroke="#C9A667" stroke-width="1.2"/>
+      <text x="14" y="42" fill="#C9A667" font-family="IBM Plex Mono, monospace" font-size="9">SCENE: AI/ML</text>
+      <text x="14" y="58" fill="#C9A667" font-family="IBM Plex Mono, monospace" font-size="9">TAKE: 2023–</text>
+      <text x="14" y="74" fill="#C9A667" font-family="IBM Plex Mono, monospace" font-size="9">STATUS: OPEN</text>
+    </svg>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">01</span><h2 class="section-title">About</h2></div>
+    <p class="about-text">I'm a pre-final-year IT student at <strong>Kumaraguru College of Technology</strong>, focused on applied machine learning and full-stack AI systems. My work leans toward <strong>toxicity detection, computer vision, and RAG-based pipelines</strong> — built with Python, TensorFlow/Keras, the Gemini API, and Groq. I care less about a model's headline accuracy and more about whether it holds up when the inputs get messy, which is usually where the real engineering happens.</p>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">02</span><h2 class="section-title">Experience</h2></div>
+    <div class="xp">
+      <div class="xp-year">2024</div>
+      <div>
+        <div class="xp-role">Virtual Intern — Data Visualization</div>
+        <div class="xp-org">Tata Group · Forage Virtual Internship Programme</div>
+        <ul>
+          <li>Crafted data-driven stories from real business data to support executive decision-making.</li>
+          <li>Turned raw datasets into structured, readable business reports.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">03</span><h2 class="section-title">Selected Work</h2></div>
+
+    <div class="project">
+      <div class="slugline">INT. SOCIAL FEED — MODERATION LAYER, CONTINUOUS</div>
+      <h3>EchoChamber — AI-Powered Social Platform with Toxicity Detection</h3>
+      <p class="desc">A full-stack social platform where every post passes through an automatic pre/post moderation layer before it reaches anyone's feed — allow, warn, or block, decided in real time.</p>
+      <ul class="beats">
+        <li>Built the full stack with JWT and Firebase Authentication for secure session management.</li>
+        <li>Used Groq and Gemini to power automatic captioning and a toxicity detection workflow.</li>
+        <li>Designed RESTful APIs for posts, comments, and follows, with moderation logs for auditability.</li>
+      </ul>
+      <div class="stack">
+        <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span>
+        <span class="chip">Groq</span><span class="chip">Gemini API</span><span class="chip">JWT</span><span class="chip">Firebase</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="slugline">EXT. FOREST — WATCHING FOR SMOKE, DAY</div>
+      <h3>Forest Fire Detection using CNN &amp; SVM</h3>
+      <p class="desc">Two models, one problem: catching early fire signs from image data before it's too late to act on them.</p>
+      <ul class="beats">
+        <li>Built and evaluated MobileNetV2 transfer learning against SVM with HOG features.</li>
+        <li>Reached 94% test accuracy through threshold optimization and class balancing.</li>
+        <li>Deployed the stronger model with Flask for real-time predictions.</li>
+      </ul>
+      <div class="stack">
+        <span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Scikit-learn</span>
+        <span class="chip">MobileNetV2</span><span class="chip">Flask</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">04</span><h2 class="section-title">Skills</h2></div>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">HTML &amp; CSS</span>
+      </div>
+      <div class="skill-group">
+        <h4>Machine Learning &amp; AI</h4>
+        <span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">Scikit-learn</span><span class="chip">Gemini API</span><span class="chip">Groq API</span><span class="chip">MobileNetV2</span><span class="chip">SVM</span><span class="chip">RAG pipelines</span><span class="chip">Pydantic v2</span>
+      </div>
+      <div class="skill-group">
+        <h4>Web &amp; Backend</h4>
+        <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Flask</span><span class="chip">REST APIs</span><span class="chip">JWT</span><span class="chip">Firebase Auth</span>
+      </div>
+      <div class="skill-group">
+        <h4>Tools &amp; Cloud</h4>
+        <span class="chip">MongoDB</span><span class="chip">Azure</span><span class="chip">Git &amp; GitHub</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">05</span><h2 class="section-title">Certifications</h2></div>
+    <ul class="cert-list">
+      <li><span class="dot">·</span>Microsoft Azure for AI — foundational cloud AI services and deployment</li>
+      <li><span class="dot">·</span>Microsoft: Data Analytics and Machine Learning for Big Data</li>
+      <li><span class="dot">·</span>Microsoft: Advanced AI and ML Techniques and Capstones</li>
+      <li><span class="dot">·</span>DX-EDGE by CII — Digital Maturity Diagnostic Framework</li>
+    </ul>
+  </div>
+</section>
+
+<section id="languages">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">06</span><h2 class="section-title">Languages</h2></div>
+    <div class="lang-row">
+      <span class="lang-pill"><b>Tamil</b> — Native</span>
+      <span class="lang-pill"><b>English</b> — Fluent</span>
+      <span class="lang-pill"><b>Hindi</b> — Intermediate</span>
+      <span class="lang-pill"><b>Kannada</b> — Basic</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap reveal">
+    <div class="section-head"><span class="section-num">07</span><h2 class="section-title">Let's talk</h2></div>
+    <p class="about-text">Open to internship opportunities in AI/ML and software development — happy to walk through how any of this was built.</p>
+    <div class="contact-grid">
+      <div class="contact-item"><span class="label">Email</span><a href="mailto:vigacinic2006@gmail.com">vigacinic2006@gmail.com</a></div>
+      <div class="contact-item"><span class="label">Phone</span><a href="tel:9113008586">9113008586</a></div>
+      <div class="contact-item"><span class="label">LinkedIn</span><a href="https://linkedin.com/in/vigacinichandrasekaran" target="_blank" rel="noopener">linkedin.com/in/vigacinichandrasekaran</a></div>
+      <div class="contact-item"><span class="label">GitHub</span><a href="https://github.com/vigacinichandrasekaran" target="_blank" rel="noopener">github.com/vigacinichandrasekaran</a></div>
+      <div class="contact-item"><span class="label">Location</span>Coimbatore, Tamil Nadu</div>
+    </div>
+    <div class="end-mark">FADE OUT.</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
